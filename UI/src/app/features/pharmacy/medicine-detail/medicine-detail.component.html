@@ -1,0 +1,69 @@
+<div class="detail-container">
+    <!-- Modern Angular Control Flow: Read Signal and alias to local variable 'med' -->
+    @if (pharmacyService.selectedMedicine(); as med) {
+      <div class="detail-card active-inspection">
+        
+        <!-- Card Action Header Header -->
+        <div class="card-header">
+          <div class="meta-badge">
+            <span class="pulse-indicator"></span>
+            CORE MATERIAL CARD
+          </div>
+        </div>
+  
+        <!-- Main Drug Title Brand Header Block -->
+        <div class="hero-block">
+          <h1 class="drug-title">{{ med.fullName }}</h1>
+          <div class="brand-row">
+            @if (med.brand) {
+              <span class="tag brand-badge">💊 {{ med.brand }}</span>
+            } @else {
+              <span class="tag generic-badge">🧬 Unbranded Generic</span>
+            }
+            <span class="tag sku-badge">Ref: #{{ med.medicineId }}</span>
+          </div>
+        </div>
+  
+        <!-- Metric Specs Data Display Grid Grid Layout -->
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="tile-label">Unit Retail Price</span>
+            <span class="tile-value cost-value">{{ med.price | currency:'INR':'symbol':'1.2-2' }}</span>
+          </div>
+  
+          <div class="metric-tile">
+            <span class="tile-label">Current Stock Level</span>
+            <span class="tile-value">
+              {{ med.quantity }} Units
+            </span>
+          </div>
+          <div class="metric-tile">
+            <span class="tile-label">Expiration Date</span>
+            <span class="tile-value">
+                {{ med.expiryDate | date:'longDate' }}
+            </span>
+          </div>
+          <div class="metric-tile">
+            <span class="tile-label">Notes</span>
+            <span class="tile-value">
+                {{ med.notes }}
+            </span>
+          </div>
+        </div>
+  
+        <!-- Context Action Triggers Footer -->
+        <div class="action-footer">
+          <button class="action-btn secondary-btn" (click)="pharmacyService.clearSelection()" >Go back to inventory</button>
+        </div>
+  
+      </div>
+    } @else {
+      <!-- Empty Fallback Interface Selection Slate UI -->
+      <div class="detail-card empty-slate">
+        <div class="slate-icon">🔍</div>
+        <h2>No Medication Selected</h2>
+        <p>Select a pharmaceutical material item from the inventory ledger table grid matrix to expand audit parameters, active stock metrics, and product tracking data sheets.</p>
+      </div>
+    }
+  </div>
+  

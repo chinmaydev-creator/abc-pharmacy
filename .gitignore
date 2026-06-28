@@ -1,0 +1,23 @@
+# ==========================================
+# ABC Pharmacy OS - Global Gitignore Manifest
+# ==========================================
+
+# 📦 Node / Angular Frontend Exclusions
+node_modules/
+.angular/
+dist/
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# 🖥️ .NET Core / C# Backend Exclusions
+[Bb]in/
+[Oo]bj/
+*.suo
+*.user
+*.sln.docstates
+.vs/
+.vscode/

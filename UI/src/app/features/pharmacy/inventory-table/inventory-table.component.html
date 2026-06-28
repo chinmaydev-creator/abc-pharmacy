@@ -1,0 +1,56 @@
+<div class="center-layout-wrapper">
+    <div class="table-card">
+        <div class="table-header">
+            <h2>📋 Pharmacy Stock Inventory Ledger</h2>
+        </div>
+        <button class="ledger-action-btn" (click)="launchNewMedicinePage()">
+            <span class="btn-icon">➕</span>
+            <span class="btn-text">Register New Stock Item</span>
+        </button>
+        <div class="search-bar-strip">
+            <input type="text" placeholder="Type medicine name to search..." [value]="pharmacyService.searchTerm()"
+                (input)="onSearchChange($event)" class="simple-text-search" />
+        </div>
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Medicine Name</th>
+                    <th>Brand Label</th>
+                    <th>Expiry Date</th>
+                    <th>Available Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Action Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (med of pharmacyService.filteredInventory(); track med.medicineId) {
+                <tr [class.low-stock]="med.quantity < 10" [class.expired]="isMedicineExpired(med.expiryDate)"
+                    [class.selected]="pharmacyService.selectedMedicine()?.medicineId === med.medicineId">
+                    <td><code>#{{ med.medicineId }}</code></td>
+                    <td><strong>{{ med.fullName }}</strong></td>
+                    <td>
+                        <span class="brand-tag">{{ med.brand }}</span>
+                    </td>
+                    <td>{{ med.expiryDate | date:'mediumDate' }}</td>
+                    <td>
+                        <span class="badge" [class.warning]="med.quantity < 10">
+                            {{ med.quantity }} units
+                        </span>
+                    </td>
+                    <td>{{ med.price.toFixed(2) | currency:'INR':'symbol':'1.2-2' }}</td>
+                    <td>
+                        <button class="inspect-btn" (click)="pharmacyService.selectMedicine(med)">
+                            Inspect Card →
+                        </button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="7" class="empty-row-msg">No pharmaceutical records resolved over server endpoints.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

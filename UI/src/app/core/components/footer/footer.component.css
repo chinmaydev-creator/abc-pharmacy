@@ -1,0 +1,27 @@
+.pharmacy-footer {
+    background-color: #2d3748;
+    color: #cbd5e0;
+    padding: 20px 40px;
+    border-top: 1px solid #1a202c;
+    font-size: 14px;
+    margin-top: auto; /* Ensures footer sits at the bottom */
+  }
+  .footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-copy {
+    margin: 0;
+  }
+  .footer-manager {
+    margin: 0;
+    color: #e2e8f0;
+  }
+  .footer-manager strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  
